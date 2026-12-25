@@ -1,0 +1,273 @@
+/* ==========================================================================
+   AXIQRA Design Token Source (Schema v1)
+   全仓唯一语义配色真源。支持 6 套内置预设、实时调参、Custom CSS 注入与 JSON 导入导出。
+   高敏界面（登录、权限、E2EE 解锁、决策拍板）由 [data-trust-zone] 边界保护。
+   ========================================================================== */
+
+:root {
+  --ui-px: 14px;
+  --radius-base: 12px;
+  --radius-sm: calc(var(--radius-base) * 0.62);
+  --radius-md: calc(var(--radius-base) * 0.85);
+  --radius-lg: calc(var(--radius-base) * 1.18);
+  --glass-blur: 14px;
+  --glass-alpha: 0.82;
+  --aura-opacity: 0.75;
+  --motion-speed: 1;
+
+  --font-sans: "Inter", "Segoe UI Variable Text", "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei UI", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Noto Serif SC", "Songti SC", Georgia, serif;
+  --font-mono: "Cascadia Code", "JetBrains Mono", "Cascadia Mono", Consolas, "SF Mono", monospace;
+}
+
+/* 1. 曜石瓷白 · 亮（默认旗舰感） */
+:root,
+html[data-preset="porcelain-light"] {
+  color-scheme: light;
+  --bg-canvas: #f6f7f9;
+  --bg-surface: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #f0f2f6;
+  --bg-code: #f4f5f8;
+  --ink: #0f172a;
+  --ink-2: #3b475a;
+  --ink-muted: #64748b;
+  --ink-on-accent: #ffffff;
+  --line: rgba(15, 23, 42, 0.08);
+  --line-strong: rgba(15, 23, 42, 0.14);
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.09);
+  --accent-ink: #1d4ed8;
+  --signal: #059669;
+  --signal-soft: rgba(5, 150, 105, 0.1);
+  --signal-ink: #047857;
+  --warn: #c2410c;
+  --warn-soft: rgba(194, 65, 12, 0.1);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.09);
+  --aura-1: rgba(37, 99, 235, 0.12);
+  --aura-2: rgba(5, 150, 105, 0.1);
+  --aura-3: rgba(124, 58, 237, 0.08);
+  --diff-add-bg: rgba(5, 150, 105, 0.11);
+  --diff-del-bg: rgba(220, 38, 38, 0.09);
+  --diff-add-ink: #065f46;
+  --diff-del-ink: #991b1b;
+  --shadow-float: 0 18px 44px -18px rgba(15, 23, 42, 0.14), 0 2px 8px -2px rgba(15, 23, 42, 0.06);
+}
+
+/* 2. 黑曜光学 · 暗（Linear / Raycast 级） */
+html[data-preset="obsidian-dark"] {
+  color-scheme: dark;
+  --bg-canvas: #090a0e;
+  --bg-surface: #11131a;
+  --bg-elevated: #171b24;
+  --bg-subtle: #1d222e;
+  --bg-code: #0c0e13;
+  --ink: #f1f5f9;
+  --ink-2: #aab6c8;
+  --ink-muted: #76849b;
+  --ink-on-accent: #ffffff;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.15);
+  --accent: #3b82f6;
+  --accent-soft: rgba(59, 130, 246, 0.15);
+  --accent-ink: #93c5fd;
+  --signal: #10b981;
+  --signal-soft: rgba(16, 185, 129, 0.15);
+  --signal-ink: #6ee7b7;
+  --warn: #f59e0b;
+  --warn-soft: rgba(245, 158, 11, 0.14);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --aura-1: rgba(59, 130, 246, 0.18);
+  --aura-2: rgba(16, 185, 129, 0.13);
+  --aura-3: rgba(139, 92, 246, 0.14);
+  --diff-add-bg: rgba(16, 185, 129, 0.14);
+  --diff-del-bg: rgba(248, 113, 113, 0.14);
+  --diff-add-ink: #6ee7b7;
+  --diff-del-ink: #fca5a5;
+  --shadow-float: 0 22px 50px -18px rgba(0, 0, 0, 0.72), 0 2px 10px -2px rgba(0, 0, 0, 0.45);
+}
+
+/* 3. 晨雾纸本 · 亮 */
+html[data-preset="drafting-light"] {
+  color-scheme: light;
+  --bg-canvas: #f4f1ea;
+  --bg-surface: #fdfcf9;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #ebe7de;
+  --bg-code: #eeebe4;
+  --ink: #17191e;
+  --ink-2: #4a5059;
+  --ink-muted: #6e747d;
+  --ink-on-accent: #ffffff;
+  --line: rgba(23, 25, 30, 0.09);
+  --line-strong: rgba(23, 25, 30, 0.16);
+  --accent: #c95212;
+  --accent-soft: rgba(201, 82, 18, 0.1);
+  --accent-ink: #9d3c09;
+  --signal: #0e7c7b;
+  --signal-soft: rgba(14, 124, 123, 0.1);
+  --signal-ink: #0a5c5b;
+  --warn: #a66b0c;
+  --warn-soft: rgba(166, 107, 12, 0.11);
+  --danger: #b83232;
+  --danger-soft: rgba(184, 50, 50, 0.1);
+  --aura-1: rgba(14, 124, 123, 0.1);
+  --aura-2: rgba(201, 82, 18, 0.09);
+  --aura-3: rgba(188, 174, 142, 0.22);
+  --diff-add-bg: rgba(14, 124, 123, 0.11);
+  --diff-del-bg: rgba(184, 50, 50, 0.09);
+  --diff-add-ink: #0a5c5b;
+  --diff-del-ink: #942222;
+  --shadow-float: 0 18px 42px -18px rgba(32, 28, 20, 0.18);
+}
+
+/* 4. 星夜深蓝 · 暗 */
+html[data-preset="aurora-dark"] {
+  color-scheme: dark;
+  --bg-canvas: #070b14;
+  --bg-surface: #0e1423;
+  --bg-elevated: #141c2f;
+  --bg-subtle: #1a243b;
+  --bg-code: #0b101c;
+  --ink: #eef2ff;
+  --ink-2: #a5b4cf;
+  --ink-muted: #7284a6;
+  --ink-on-accent: #071019;
+  --line: rgba(203, 213, 255, 0.09);
+  --line-strong: rgba(203, 213, 255, 0.17);
+  --accent: #56b2ff;
+  --accent-soft: rgba(86, 178, 255, 0.15);
+  --accent-ink: #9bd0ff;
+  --signal: #2dd4bf;
+  --signal-soft: rgba(45, 212, 191, 0.14);
+  --signal-ink: #7aece0;
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.14);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --aura-1: rgba(86, 178, 255, 0.22);
+  --aura-2: rgba(45, 212, 191, 0.16);
+  --aura-3: rgba(99, 102, 241, 0.16);
+  --diff-add-bg: rgba(45, 212, 191, 0.14);
+  --diff-del-bg: rgba(248, 113, 113, 0.14);
+  --diff-add-ink: #7aece0;
+  --diff-del-ink: #fca5a5;
+  --shadow-float: 0 22px 48px -18px rgba(0, 0, 0, 0.72);
+}
+
+/* 5. 暖砂护眼 · 亮 */
+html[data-preset="daylight-light"] {
+  color-scheme: light;
+  --bg-canvas: #eee6d6;
+  --bg-surface: #f8f3e9;
+  --bg-elevated: #fdfaf4;
+  --bg-subtle: #e3d8c4;
+  --bg-code: #e7decb;
+  --ink: #211d17;
+  --ink-2: #534a3d;
+  --ink-muted: #766b5b;
+  --ink-on-accent: #fffaf2;
+  --line: rgba(33, 29, 23, 0.1);
+  --line-strong: rgba(33, 29, 23, 0.18);
+  --accent: #a64a1c;
+  --accent-soft: rgba(166, 74, 28, 0.11);
+  --accent-ink: #843710;
+  --signal: #2c6e49;
+  --signal-soft: rgba(44, 110, 73, 0.12);
+  --signal-ink: #1f5335;
+  --warn: #9a6309;
+  --warn-soft: rgba(154, 99, 9, 0.12);
+  --danger: #a42d2d;
+  --danger-soft: rgba(164, 45, 45, 0.1);
+  --aura-1: rgba(166, 74, 28, 0.1);
+  --aura-2: rgba(44, 110, 73, 0.08);
+  --aura-3: rgba(212, 180, 128, 0.24);
+  --diff-add-bg: rgba(44, 110, 73, 0.13);
+  --diff-del-bg: rgba(164, 45, 45, 0.11);
+  --diff-add-ink: #1f5335;
+  --diff-del-ink: #841e1e;
+  --shadow-float: 0 18px 42px -18px rgba(42, 30, 14, 0.2);
+}
+
+/* 6. 极简点阵 · 暗 */
+html[data-preset="monolith-dark"] {
+  color-scheme: dark;
+  --bg-canvas: #070708;
+  --bg-surface: #0f0f12;
+  --bg-elevated: #16161a;
+  --bg-subtle: #1f1f24;
+  --bg-code: #0b0b0e;
+  --ink: #f4f4f5;
+  --ink-2: #a1a1aa;
+  --ink-muted: #71717a;
+  --ink-on-accent: #ffffff;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --accent: #ef4444;
+  --accent-soft: rgba(239, 68, 68, 0.15);
+  --accent-ink: #fca5a5;
+  --signal: #e4e4e7;
+  --signal-soft: rgba(228, 228, 231, 0.12);
+  --signal-ink: #fafafa;
+  --warn: #facc15;
+  --warn-soft: rgba(250, 204, 21, 0.14);
+  --danger: #ef4444;
+  --danger-soft: rgba(239, 68, 68, 0.16);
+  --aura-1: rgba(255, 255, 255, 0.04);
+  --aura-2: rgba(239, 68, 68, 0.09);
+  --aura-3: rgba(161, 161, 170, 0.04);
+  --diff-add-bg: rgba(228, 228, 231, 0.12);
+  --diff-del-bg: rgba(239, 68, 68, 0.16);
+  --diff-add-ink: #fafafa;
+  --diff-del-ink: #fca5a5;
+  --shadow-float: 0 20px 44px -18px rgba(0, 0, 0, 0.8);
+}
+
+/* 7. 极光量子 · 暗（动画拉满旗舰主题 · 按主机 GPU 自动分档） */
+html[data-preset="aurora-quantum"] {
+  color-scheme: dark;
+  --bg-canvas: #03050c;
+  --bg-surface: rgba(10, 14, 28, 0.72);
+  --bg-elevated: rgba(16, 22, 42, 0.82);
+  --bg-subtle: rgba(56, 189, 248, 0.09);
+  --bg-code: #060914;
+  --ink: #f4f7ff;
+  --ink-2: #b8c6e4;
+  --ink-muted: #7f91b8;
+  --ink-on-accent: #040914;
+  --line: rgba(148, 197, 255, 0.15);
+  --line-strong: rgba(168, 85, 247, 0.34);
+  --accent: #38bdf8;
+  --accent-soft: rgba(56, 189, 248, 0.18);
+  --accent-ink: #7dd3fc;
+  --signal: #2dd4bf;
+  --signal-soft: rgba(45, 212, 191, 0.16);
+  --signal-ink: #5eead4;
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.16);
+  --danger: #fb7185;
+  --danger-soft: rgba(244, 63, 94, 0.16);
+  --aura-1: rgba(56, 189, 248, 0.28);
+  --aura-2: rgba(168, 85, 247, 0.24);
+  --aura-3: rgba(244, 63, 94, 0.18);
+  --diff-add-bg: rgba(45, 212, 191, 0.16);
+  --diff-del-bg: rgba(244, 63, 94, 0.18);
+  --diff-add-ink: #5eead4;
+  --diff-del-ink: #fda4af;
+  --shadow-float: 0 24px 60px -16px rgba(56, 189, 248, 0.22), 0 0 0 1px rgba(168, 85, 247, 0.18);
+}
+
+[data-reduced-transparency="true"] {
+  --glass-blur: 0px !important;
+  --glass-alpha: 1 !important;
+  --aura-opacity: 0 !important;
+}
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
